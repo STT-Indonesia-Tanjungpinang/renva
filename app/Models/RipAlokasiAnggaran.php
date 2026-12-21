@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class RipAlokasiAnggaran extends Model
+{
+    protected $fillable = [
+        'rip_id',
+        'komponen',
+        'tahun_checkpoint',
+        'persen',
+        'nominal',
+        'keterangan',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'tahun_checkpoint' => 'integer',
+            'persen' => 'decimal:2',
+            'nominal' => 'decimal:2',
+        ];
+    }
+
+    public function rip(): BelongsTo
+    {
+        return $this->belongsTo(Rip::class);
+    }
+}
